@@ -1,0 +1,193 @@
+{
+ "actions": [],
+ "creation": "2024-01-01 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "configuration_name",
+  "is_default",
+  "protocol_settings",
+  "timeout",
+  "retry_attempts",
+  "column_break_5",
+  "packet_size",
+  "buffer_size",
+  "data_format_section",
+  "record_size",
+  "user_id_offset",
+  "timestamp_offset",
+  "column_break_10",
+  "verify_type_offset",
+  "in_out_mode_offset",
+  "work_code_offset",
+  "advanced_settings",
+  "enable_checksum",
+  "enable_encryption",
+  "column_break_15",
+  "auto_reconnect",
+  "keep_alive_interval",
+  "command_mapping_section",
+  "command_mappings"
+ ],
+ "fields": [
+  {
+   "fieldname": "configuration_name",
+   "fieldtype": "Data",
+   "label": "Configuration Name",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "is_default",
+   "fieldtype": "Check",
+   "label": "Is Default Configuration"
+  },
+  {
+   "fieldname": "protocol_settings",
+   "fieldtype": "Section Break",
+   "label": "Protocol Settings"
+  },
+  {
+   "default": "10",
+   "fieldname": "timeout",
+   "fieldtype": "Int",
+   "label": "Connection Timeout (Seconds)"
+  },
+  {
+   "default": "3",
+   "fieldname": "retry_attempts",
+   "fieldtype": "Int",
+   "label": "Retry Attempts"
+  },
+  {
+   "fieldname": "column_break_5",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "1024",
+   "fieldname": "packet_size",
+   "fieldtype": "Int",
+   "label": "Max Packet Size"
+  },
+  {
+   "default": "65535",
+   "fieldname": "buffer_size",
+   "fieldtype": "Int",
+   "label": "Buffer Size"
+  },
+  {
+   "fieldname": "data_format_section",
+   "fieldtype": "Section Break",
+   "label": "Data Format Settings"
+  },
+  {
+   "default": "40",
+   "fieldname": "record_size",
+   "fieldtype": "Int",
+   "label": "Record Size (Bytes)"
+  },
+  {
+   "default": "0",
+   "fieldname": "user_id_offset",
+   "fieldtype": "Int",
+   "label": "User ID Offset"
+  },
+  {
+   "default": "4",
+   "fieldname": "timestamp_offset",
+   "fieldtype": "Int",
+   "label": "Timestamp Offset"
+  },
+  {
+   "fieldname": "column_break_10",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "8",
+   "fieldname": "verify_type_offset",
+   "fieldtype": "Int",
+   "label": "Verify Type Offset"
+  },
+  {
+   "default": "9",
+   "fieldname": "in_out_mode_offset",
+   "fieldtype": "Int",
+   "label": "In/Out Mode Offset"
+  },
+  {
+   "default": "10",
+   "fieldname": "work_code_offset",
+   "fieldtype": "Int",
+   "label": "Work Code Offset"
+  },
+  {
+   "fieldname": "advanced_settings",
+   "fieldtype": "Section Break",
+   "label": "Advanced Settings"
+  },
+  {
+   "default": "0",
+   "fieldname": "enable_checksum",
+   "fieldtype": "Check",
+   "label": "Enable Checksum Validation"
+  },
+  {
+   "default": "0",
+   "fieldname": "enable_encryption",
+   "fieldtype": "Check",
+   "label": "Enable Data Encryption"
+  },
+  {
+   "fieldname": "column_break_15",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "1",
+   "fieldname": "auto_reconnect",
+   "fieldtype": "Check",
+   "label": "Auto Reconnect"
+  },
+  {
+   "default": "30",
+   "fieldname": "keep_alive_interval",
+   "fieldtype": "Int",
+   "label": "Keep Alive Interval (Seconds)"
+  },
+  {
+   "fieldname": "command_mapping_section",
+   "fieldtype": "Section Break",
+   "label": "Command Mappings"
+  },
+  {
+   "fieldname": "command_mappings",
+   "fieldtype": "Table",
+   "label": "Command Mappings",
+   "options": "ADMS Command Mapping"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2024-01-01 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Zkteco Integration",
+ "name": "ADMS Configuration",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "track_changes": 1
+}

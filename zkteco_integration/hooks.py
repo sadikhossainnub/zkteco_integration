@@ -43,7 +43,7 @@ app_license = "mit"
 # page_js = {"page" : "public/js/file.js"}
 
 # include js in doctype views
-# doctype_js = {"doctype" : "public/js/doctype.js"}
+doctype_js = {"ZKTeco Device" : "public/js/zkteco_device.js"}
 # doctype_list_js = {"doctype" : "public/js/doctype_list.js"}
 # doctype_tree_js = {"doctype" : "public/js/doctype_tree.js"}
 # doctype_calendar_js = {"doctype" : "public/js/doctype_calendar.js"}
@@ -83,7 +83,7 @@ app_license = "mit"
 # ------------
 
 # before_install = "zkteco_integration.install.before_install"
-# after_install = "zkteco_integration.install.after_install"
+after_install = "zkteco_integration.zkteco_integration.install.after_install"
 
 # Uninstallation
 # ------------
@@ -148,23 +148,16 @@ app_license = "mit"
 # Scheduled Tasks
 # ---------------
 
-# scheduler_events = {
-# 	"all": [
-# 		"zkteco_integration.tasks.all"
-# 	],
-# 	"daily": [
-# 		"zkteco_integration.tasks.daily"
-# 	],
-# 	"hourly": [
-# 		"zkteco_integration.tasks.hourly"
-# 	],
-# 	"weekly": [
-# 		"zkteco_integration.tasks.weekly"
-# 	],
-# 	"monthly": [
-# 		"zkteco_integration.tasks.monthly"
-# 	],
-# }
+scheduler_events = {
+	"cron": {
+		"*/15 * * * *": [
+			"zkteco_integration.zkteco_integration.tasks.sync_attendance_data"
+		]
+	},
+	"daily": [
+		"zkteco_integration.zkteco_integration.tasks.cleanup_old_logs"
+	]
+}
 
 # Testing
 # -------

@@ -1,0 +1,2 @@
+# ZKTeco Integration Requirements
+# No additional Python packages required - uses built-in socket library

@@ -1,0 +1,133 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2024-01-01 00:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "device_name",
+  "ip_address",
+  "port",
+  "password",
+  "column_break_5",
+  "is_active",
+  "last_sync",
+  "sync_frequency",
+  "protocol_section",
+  "adms_configuration",
+  "timeout",
+  "max_records",
+  "section_break_9",
+  "employee_mapping"
+ ],
+ "fields": [
+  {
+   "fieldname": "device_name",
+   "fieldtype": "Data",
+   "label": "Device Name",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "ip_address",
+   "fieldtype": "Data",
+   "label": "IP Address",
+   "reqd": 1,
+   "description": "Device IP address (e.g., 192.168.1.100). Configure in device Menu → Comm → Ethernet"
+  },
+  {
+   "fieldname": "port",
+   "default": "4370",
+   "fieldtype": "Int",
+   "label": "Port",
+   "reqd": 1,
+   "description": "ADMS protocol port (default: 4370). Must match device configuration"
+  },
+  {
+   "fieldname": "password",
+   "fieldtype": "Password",
+   "label": "Device Password"
+  },
+  {
+   "fieldname": "column_break_5",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "1",
+   "fieldname": "is_active",
+   "fieldtype": "Check",
+   "label": "Is Active"
+  },
+  {
+   "fieldname": "last_sync",
+   "fieldtype": "Datetime",
+   "label": "Last Sync",
+   "read_only": 1
+  },
+  {
+   "default": "15",
+   "fieldname": "sync_frequency",
+   "fieldtype": "Int",
+   "label": "Sync Frequency (Minutes)"
+  },
+  {
+   "fieldname": "protocol_section",
+   "fieldtype": "Section Break",
+   "label": "ADMS Protocol Settings"
+  },
+  {
+   "fieldname": "adms_configuration",
+   "fieldtype": "Link",
+   "label": "ADMS Configuration",
+   "options": "ADMS Configuration"
+  },
+  {
+   "default": "10",
+   "fieldname": "timeout",
+   "fieldtype": "Int",
+   "label": "Connection Timeout (Seconds)"
+  },
+  {
+   "default": "1000",
+   "fieldname": "max_records",
+   "fieldtype": "Int",
+   "label": "Max Records Per Sync"
+  },
+  {
+   "fieldname": "section_break_9",
+   "fieldtype": "Section Break",
+   "label": "Employee Mapping"
+  },
+  {
+   "fieldname": "employee_mapping",
+   "fieldtype": "Table",
+   "label": "Employee Mapping",
+   "options": "ZKTeco Employee Mapping"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2024-01-01 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Zkteco Integration",
+ "name": "ZKTeco Device",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "track_changes": 1
+}
