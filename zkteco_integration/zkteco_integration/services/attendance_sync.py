@@ -9,6 +9,11 @@ def sync_device_attendance(device_name):
     if not device.is_active:
         return
     
+    # Check if virtual mode
+    if getattr(device, 'virtual_mode', False):
+        sync_virtual_attendance(device)
+        return
+    
     config = device.get_adms_config()
     timeout = getattr(device, 'timeout', 10)
     adms = ADMSService(device.ip_address, device.port, device.password, timeout, config)
@@ -96,3 +101,28 @@ def sync_all_devices():
     
     for device in devices:
         sync_device_attendance(device.name)
+
+def sync_virtual_attendance(device):
+    """Sync virtual attendance data for testing"""
+    try:
+        from zkteco_integration.zkteco_integration.services.virtual_device import VirtualZKTecoDevice
+        
+        virtual_device = VirtualZKTecoDevice(device.name)
+        
+        # Generate sample data if no recent sync
+        if not device.last_sync:
+            records = virtual_device.generate_sample_attendance(days=7)
+        else:
+            # Generate real-time attendance
+            records = virtual_device.generate_realtime_attendance()
+        
+        # Process records
+        for record in records:
+            process_attendance_record(device, record)
+        
+        device.last_sync = frappe.utils.now()
+        device.save()
+        frappe.db.commit()
+        
+    except Exception as e:
+        frappe.log_error(f"Virtual attendance sync error for {device.device_name}: {str(e)}")

@@ -12,6 +12,7 @@
   "password",
   "column_break_5",
   "is_active",
+  "virtual_mode",
   "last_sync",
   "sync_frequency",
   "protocol_section",
@@ -58,6 +59,13 @@
    "fieldname": "is_active",
    "fieldtype": "Check",
    "label": "Is Active"
+  },
+  {
+   "default": "0",
+   "fieldname": "virtual_mode",
+   "fieldtype": "Check",
+   "label": "Virtual Mode (Testing)",
+   "description": "Enable for testing without physical device"
   },
   {
    "fieldname": "last_sync",

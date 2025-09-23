@@ -224,5 +224,68 @@ frappe.ui.form.on('ZKTeco Device', {
                 );
             });
         }
+        
+        // Virtual mode testing buttons
+        if (!frm.doc.__islocal && frm.doc.virtual_mode) {
+            frm.add_custom_button(__('Generate Sample Data'), function() {
+                let d = new frappe.ui.Dialog({
+                    title: __('Generate Sample Attendance'),
+                    fields: [
+                        {
+                            fieldname: 'days',
+                            fieldtype: 'Int',
+                            label: __('Days'),
+                            default: 7,
+                            description: __('Number of days to generate sample data')
+                        }
+                    ],
+                    primary_action_label: __('Generate'),
+                    primary_action: function() {
+                        let values = d.get_values();
+                        frappe.call({
+                            method: 'zkteco_integration.zkteco_integration.api.virtual_testing.generate_sample_attendance',
+                            args: {
+                                device_name: frm.doc.name,
+                                days: values.days
+                            },
+                            callback: function(r) {
+                                frappe.msgprint(r.message.message);
+                                if (r.message.status === 'success') {
+                                    frm.reload_doc();
+                                }
+                            }
+                        });
+                        d.hide();
+                    }
+                });
+                d.show();
+            }, __('Virtual Testing'));
+            
+            frm.add_custom_button(__('Simulate Check-In'), function() {
+                frappe.call({
+                    method: 'zkteco_integration.zkteco_integration.api.virtual_testing.simulate_realtime_checkin',
+                    args: {
+                        device_name: frm.doc.name,
+                        log_type: 'IN'
+                    },
+                    callback: function(r) {
+                        frappe.msgprint(r.message.message);
+                    }
+                });
+            }, __('Virtual Testing'));
+            
+            frm.add_custom_button(__('Simulate Check-Out'), function() {
+                frappe.call({
+                    method: 'zkteco_integration.zkteco_integration.api.virtual_testing.simulate_realtime_checkin',
+                    args: {
+                        device_name: frm.doc.name,
+                        log_type: 'OUT'
+                    },
+                    callback: function(r) {
+                        frappe.msgprint(r.message.message);
+                    }
+                });
+            }, __('Virtual Testing'));
+        }
     }
 });
