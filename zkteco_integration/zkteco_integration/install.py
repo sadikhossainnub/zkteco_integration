@@ -84,7 +84,6 @@ def create_default_adms_config():
 def install_workspace():
     """Install ZKTeco Integration workspace"""
     if not frappe.db.exists("Workspace", "ZKTeco Integration"):
-        from frappe.desk.doctype.workspace.workspace import new_workspace
         workspace = frappe.new_doc("Workspace")
         workspace.label = "ZKTeco Integration"
         workspace.title = "ZKTeco Integration"
