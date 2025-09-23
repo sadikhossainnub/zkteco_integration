@@ -7,6 +7,8 @@
   "configuration_name",
   "is_default",
   "protocol_settings",
+  "server_address",
+  "port",
   "timeout",
   "retry_attempts",
   "column_break_5",
@@ -27,7 +29,8 @@
   "auto_reconnect",
   "keep_alive_interval",
   "command_mapping_section",
-  "command_mappings"
+  "command_mappings",
+  "test_connection"
  ],
  "fields": [
   {
@@ -47,6 +50,17 @@
    "fieldname": "protocol_settings",
    "fieldtype": "Section Break",
    "label": "Protocol Settings"
+  },
+  {
+   "fieldname": "server_address",
+   "fieldtype": "Data",
+   "label": "Server Address"
+  },
+  {
+   "default": "7788",
+   "fieldname": "port",
+   "fieldtype": "Int",
+   "label": "Port"
   },
   {
    "default": "10",
@@ -164,6 +178,11 @@
    "fieldtype": "Table",
    "label": "Command Mappings",
    "options": "ADMS Command Mapping"
+  },
+  {
+   "fieldname": "test_connection",
+   "fieldtype": "Button",
+   "label": "Test Connection"
   }
  ],
  "index_web_pages_for_search": 1,

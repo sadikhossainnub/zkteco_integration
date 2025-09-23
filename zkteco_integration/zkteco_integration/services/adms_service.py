@@ -2,6 +2,7 @@ import socket
 import struct
 import frappe
 from datetime import datetime
+import time
 
 class ADMSService:
     # ADMS Protocol Commands
@@ -25,7 +26,6 @@ class ADMSService:
     CMD_USERTEMP_WRQ = 1109
     CMD_OPTIONS_RRQ = 1110
     CMD_OPTIONS_WRQ = 1111
-    CMD_ATTLOG_RRQ = 1100
     CMD_CLEAR_LCD = 1112
     CMD_WRITE_LCD = 1113
     CMD_CLEAR_SCR = 1114
@@ -39,12 +39,18 @@ class ADMSService:
     CMD_GET_TIME = 1201
     CMD_SET_TIME = 1202
     
-    def __init__(self, ip, port=4370, password="", timeout=10, config=None):
-        self.ip = ip
-        self.port = int(port)
-        self.password = password
-        self.timeout = timeout
+    def __init__(self, ip=None, port=4370, password="", timeout=10, config=None):
         self.config = config or self._get_default_config()
+
+        # Use config values if available, otherwise fallback to direct arguments
+        self.ip = getattr(self.config, 'server_address', ip) if self.config else ip
+        self.port = int(getattr(self.config, 'port', port)) if self.config else int(port)
+        
+        if not self.ip:
+            frappe.throw("ADMS Server Address is not configured.")
+
+        self.password = password
+        self.timeout = getattr(self.config, 'timeout', timeout)
         self.socket = None
         self.session_id = 0
         self.reply_id = 0
@@ -75,6 +81,8 @@ class ADMSService:
             return False
         except Exception as e:
             frappe.log_error(f"ADMS connection error: {str(e)}")
+            if self.socket:
+                self.socket.close()
             return False
     
     def disconnect(self):
@@ -82,13 +90,15 @@ class ADMSService:
         if self.socket and self.is_connected:
             try:
                 # Enable device before disconnect
-                self._send_command(self.CMD_ENABLEDEVICE)
+                if not self._send_command(self.CMD_ENABLEDEVICE):
+                    frappe.log_warning("Failed to enable device before disconnecting.")
                 # Send exit command
-                self._send_command(self.CMD_EXIT)
+                if not self._send_command(self.CMD_EXIT):
+                    frappe.log_warning("Failed to send exit command during disconnect.")
                 self.socket.close()
                 self.is_connected = False
-            except:
-                pass
+            except Exception as e:
+                frappe.log_error(f"Error disconnecting from ADMS: {str(e)}")
     
     def get_attendance_data(self):
         """Get attendance records using ADMS protocol"""
@@ -135,7 +145,6 @@ class ADMSService:
     def _create_command(self, command, data=b''):
         """Create ADMS protocol command packet"""
         # ADMS packet structure: [Command][Checksum][SessionID][ReplyID][Data]
-        packet_size = 8 + len(data)
         checksum = 0  # Simple checksum
         
         header = struct.pack('<HHHH', 
@@ -154,7 +163,8 @@ class ADMSService:
             
             reply = self.socket.recv(1024)
             return self._parse_reply(reply)
-        except:
+        except Exception as e:
+            frappe.log_error(f"Error sending command: {str(e)}")
             return False
     
     def _parse_reply(self, reply):
@@ -231,10 +241,14 @@ class ADMSService:
     def _get_default_config(self):
         """Get default ADMS configuration"""
         try:
-            import frappe
             from zkteco_integration.zkteco_integration.doctype.adms_configuration.adms_configuration import ADMSConfiguration
             return ADMSConfiguration.get_default_config()
-        except:
+        except ImportError:
+            # ADMSConfiguration not found, likely not installed or configured
+            frappe.log_warning("ADMSConfiguration doctype not found. Using default values.")
+            return None
+        except Exception as e:
+            frappe.log_error(f"Error getting default ADMS configuration: {str(e)}")
             return None
     
     def _load_command_mappings(self):
@@ -274,7 +288,10 @@ class ADMSService:
         try:
             timestamp = int(dt.timestamp())
             data = struct.pack('<I', timestamp)
-            return self._send_command(self.CMD_SET_TIME, data)
+            if not self._send_command(self.CMD_SET_TIME, data):
+                frappe.log_error("Failed to send set device time command.")
+                return False
+            return True
         except Exception as e:
             frappe.log_error(f"Error setting device time: {str(e)}")
             return False
@@ -285,10 +302,24 @@ class ADMSService:
             return False
         
         try:
-            return self._send_command(self.CMD_CLEAR_ATTLOG)
+            if not self._send_command(self.CMD_CLEAR_ATTLOG):
+                frappe.log_error("Failed to send clear attendance log command.")
+                return False
+            return True
         except Exception as e:
             frappe.log_error(f"Error clearing attendance log: {str(e)}")
             return False
+    
+        def test_connection(self):
+            """Test connection to ADMS device"""
+            try:
+                if self.connect():
+                    self.disconnect()
+                    return True
+                return False
+            except Exception as e:
+                frappe.log_error(f"ADMS test connection error: {str(e)}")
+                return False
     
     def get_device_info(self):
         """Get device information"""
@@ -314,7 +345,8 @@ class ADMSService:
                 'serial_number': 'Unknown'
             }
             return info
-        except:
+        except Exception as e:
+            frappe.log_error(f"Error parsing device info: {str(e)}")
             return None
     
     def connect_with_retry(self):
@@ -324,6 +356,5 @@ class ADMSService:
                 return True
             self.retry_count += 1
             if attempt < self.max_retries - 1:
-                import time
                 time.sleep(2 ** attempt)
         return False
